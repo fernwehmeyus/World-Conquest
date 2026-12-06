@@ -203,7 +203,7 @@ body.inmenu #paper,body.ended #paper{display:none!important}
 .hints{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}
 .hints div{background:#1a150e;border:1px solid #3a2f18;padding:8px 6px;font-size:11px;line-height:1.35;color:#b9a984}
 .hints b{display:block;font-size:16px;margin-bottom:2px;color:#d9b45a}
-.plate.wide{width:min(1000px,96vw);max-height:94vh;overflow:auto;text-align:left}
+.plate.wide{width:min(1000px,96vw);text-align:left}
 .shead{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px;color:#8a6d2f}
 .shead h2{margin:0;font-size:26px;letter-spacing:6px;color:#e9d49a;font-weight:700}
 .scols{display:grid;grid-template-columns:190px 1fr 250px;gap:18px}
@@ -244,6 +244,9 @@ canvas#c{touch-action:none}
 #rotate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0b0907;color:#eadfc4;font:600 16px Georgia,serif;text-align:center;padding:20px}
 #rotate svg{animation:rot 2.4s ease-in-out infinite}
 @keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#cbtn .ph{color:#8a7a52;font-style:italic}
+#cdd.need #cbtn{border-color:#d9503a;box-shadow:0 0 0 2px rgba(217,80,58,.35)}
+#cdhint{min-height:0;margin:-8px 0 10px;font-size:12px;color:#e0705a;text-align:left;font-style:italic}
 @media (orientation:portrait) and (pointer:coarse) and (max-width:900px){#rotate{display:flex}}
 @media (max-height:560px),(pointer:coarse) and (max-width:1000px){
  #gear{width:30px;height:26px;font-size:14px}
@@ -279,7 +282,7 @@ canvas#c{touch-action:none}
  #pbody p:first-child::first-letter{font-size:22px}
  .pp-top,.pp-nav{font-size:8.5px}
  #langbar{top:8px;right:max(10px,env(safe-area-inset-right))}#langbar button{padding:4px 8px;font-size:11px}
- .plate{padding:14px 22px;width:min(520px,94vw);max-height:96vh;overflow:auto}
+ .plate{padding:14px 22px;width:min(520px,94vw)}
  .plate::before{inset:5px}
  .plate h1{font-size:30px;letter-spacing:3px;margin:3px 0 4px}
  .plate .emb{width:36px;height:36px}
@@ -288,16 +291,24 @@ canvas#c{touch-action:none}
  .plate #clist{max-height:170px}
  .plate #play{padding:10px;font-size:13px;letter-spacing:3px}
  .hints{margin-top:9px;gap:6px;grid-template-columns:1fr 1fr 1fr}.hints div{padding:5px 4px;font-size:9px}.hints svg{width:16px;height:16px;margin-bottom:2px}
- .plate.wide{width:min(960px,97vw);padding:10px 16px}
- .shead{margin-bottom:6px}.shead h2{font-size:17px;letter-spacing:4px}
- .scols{grid-template-columns:150px 1fr 190px;gap:10px}
- .cap{margin:7px 0 4px;font-size:8.5px}
- .mi{padding:2px 5px;font-size:10px;gap:6px}.mi canvas{width:42px;height:27px}
- #mapinfo{font-size:10px;margin-top:4px}
- .dc,.zc{padding:3px 7px;margin-bottom:3px}.dc b,.zc b{font-size:10.5px}.dc span,.zc span{font-size:9.5px}
- .stepper b{font-size:18px}.stepper button{width:24px;height:24px;font-size:15px}
- .sw2{font-size:11px;margin-bottom:4px}
- .sfoot{margin-top:8px;padding-top:8px}#start{width:160px;height:38px;font-size:16px;letter-spacing:5px}#mback{padding:7px 12px;font-size:10px}
+ .plate.wide{width:min(980px,98vw);padding:6px 12px}
+ .plate.wide::before{inset:3px}
+ .shead{margin-bottom:3px}.shead h2{font-size:14px;letter-spacing:4px}
+ .scols{grid-template-columns:1fr 1.15fr 1.05fr;gap:8px}
+ .scol{min-width:0}
+ .cap{margin:4px 0 2px;font-size:7.5px;letter-spacing:2px;padding-bottom:1px}
+ .scol>.cap:first-child{margin-top:0}
+ #maplist{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ .mi{padding:1px 3px;font-size:8px;gap:3px;letter-spacing:.5px}.mi canvas{width:28px;height:18px}.mi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mapinfo{font-size:9px;margin-top:2px}
+ .scol.prev .frame{border-width:2px}
+ #diffcards{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+ #sizechips{grid-template-columns:repeat(4,1fr);gap:3px}
+ .dc,.zc{padding:3px 2px;margin-bottom:0;text-align:center;align-items:center}.dc b,.zc b{font-size:9px;letter-spacing:1px}.dc span,.zc span{display:none}
+ .stepper{gap:10px}.stepper b{font-size:16px;min-width:24px}.stepper button{width:22px;height:22px;font-size:13px}
+ .plate input[type=range]{margin-top:2px;height:12px}.plate .mut{font-size:8.5px}
+ .sw2{font-size:9.5px;margin-bottom:2px;gap:6px}.sw2 i{width:28px;height:14px}.sw2 i:after{width:10px;height:10px}.sw2 input:checked+i:after{left:16px}
+ .sfoot{margin-top:4px;padding-top:4px}#start{width:130px;height:30px;font-size:13px;letter-spacing:4px;border-width:1px}#mback{padding:4px 10px;font-size:9px;letter-spacing:2px}
 }
 </style>
 </head>
@@ -362,6 +373,7 @@ canvas#c{touch-action:none}
     <p class="sub" data-i18n-html="subtitle"></p>
     <div class="cmdl" data-i18n="commander">KOMUTAN</div>
     <div class="nrow"><div id="cdd"><button id="cbtn" type="button"></button><div id="clist"></div></div><input id="pname" maxlength="18" value="" spellcheck="false"></div>
+    <div id="cdhint"></div>
     <button id="play" type="button"><span data-i18n="play">BOTLARA KARŞI OYNA</span></button>
     <div class="hints">
       <div><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d9b45a" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/></svg><span data-i18n="hint1"></span></div>
@@ -400,7 +412,7 @@ const SIZES={s:[1200,720,8],m:[1700,1020,9],l:[2200,1320,10],xl:[2800,1680,11]};
 const HP={troop:120,trade:60,war:300},SPD={troop:1,trade:.7,war:.8};
 const BOT_NAMES=['Kuzey','Güney','Doğu','Batı','Orta','Adalar','Dağ','Çöl','Vadi','Kıyı','Step'];
 const PALETTE=['#43c46b','#e0524a','#4a90e2','#e8c33a','#a363c9','#e3873a','#33b8a0','#e06aa8','#9c6b3f','#3fc1e8','#a5d63f','#8a8f98','#ff7f6e','#2e6bd6','#c9a227','#7a4fd0','#d96f1d','#1e9c8a','#c2467f','#5e8c2a'];
-const cfg={map:'random',bots:12,diff:1,gold:false,troops:false,size:'m',name:'Türkiye',country:'Türkiye'};
+const cfg={map:'random',bots:12,diff:1,gold:false,troops:false,size:'m',name:'',country:''};
 let pickEnd=0,pickCell=-1,pickTimer=0,war={},SR=10,defMask=null,defSig='',friend={},papers=[],paperQ=[],paperLast=-999,paperTimer=0,paperIdx=-1,paperAuto=true,autoPaper=true,warCool={},camp={},paperSeen=0,nukes=0,nFired=false,hFired=false,missPaperUntil=0,paperPause=false,cities=[],cityIdx=null,atkId=0,allyOpen=false,allyTarget=0,radialNation=0,radialCell=-1;
 const BASE={city:250000,factory:250000,port:100000,defense:80000,launcher:400000,sam:250000,warship:150000,airport:175000};
 const $=id=>document.getElementById(id);
@@ -464,7 +476,7 @@ tr:{
  m_own_land:'Bu senin toprağın. Saldırmak için boş toprağa ya da düşmana tıkla.',m_attack_empty:'Boş topraklara saldırı başladı.',m_attack_nation:'{0} ülkesine saldırı başladı.',
  m_ship_sent:'Gemi {0} askerle kıyından yola çıktı.',m_warship_sent:'Savaş gemisi yola çıktı: hedef bölgede devriye gezecek.',m_missile_launched:'Füze fırlatıldı! Havadaki yolculuğunu izle.',
  m_target_not_found:'Hedef bulunamadı.',m_friend_made:'{0} ile dostluk kuruldu: sana saldırma ihtimali yarıdan fazla azaldı.',m_friend_ended:'{0} ile dostluk sona erdi.',
- m_attack_recalled:'Saldırı geri çekildi.',m_alliance_made:'{0} ile ittifak kuruldu.',m_game_paused:'Oyun durdu.',m_game_resumed:'Oyun devam ediyor.',m_few_troops2:'Yeterli asker yok.',rotate:'Lütfen telefonunu yatay çevir'
+ m_attack_recalled:'Saldırı geri çekildi.',m_alliance_made:'{0} ile ittifak kuruldu.',m_game_paused:'Oyun durdu.',m_game_resumed:'Oyun devam ediyor.',m_few_troops2:'Yeterli asker yok.',rotate:'Lütfen telefonunu yatay çevir',pick_country:'Ülke seç',need_country:'Önce bir ülke seçmelisin'
 },
 en:{
  title:'WORLD CONQUEST',subtitle:"Expand your land and take the map. The first player to control <b>75%</b> of the world wins.",
@@ -513,7 +525,7 @@ en:{
  m_own_land:'This is your land. Click empty land or an enemy to attack.',m_attack_empty:'Attack on empty land started.',m_attack_nation:'Attack on {0} started.',
  m_ship_sent:'A ship set sail from your coast with {0} troops.',m_warship_sent:'The warship set out: it will patrol the target area.',m_missile_launched:'Missile launched! Watch its flight.',
  m_target_not_found:'Target not found.',m_friend_made:'Friendship with {0} established: they are now much less likely to attack you.',m_friend_ended:'Friendship with {0} has ended.',
- m_attack_recalled:'Attack called off.',m_alliance_made:'Alliance with {0} formed.',m_game_paused:'Game paused.',m_game_resumed:'Game resumed.',m_few_troops2:'Not enough troops.',rotate:'Please rotate your device to landscape'
+ m_attack_recalled:'Attack called off.',m_alliance_made:'Alliance with {0} formed.',m_game_paused:'Game paused.',m_game_resumed:'Game resumed.',m_few_troops2:'Not enough troops.',rotate:'Please rotate your device to landscape',pick_country:'Select a country',need_country:'Please select a country first'
 }};
 function __(k,...a){let s=STR[LANG]&&STR[LANG][k];if(s===undefined)s=STR.tr[k];if(s===undefined)return k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s}
 function pmap(t){const m={};t.split(';').forEach(p=>{const i=p.indexOf('=');m[p.slice(0,i)]=p.slice(i+1)});return m}
@@ -2818,10 +2830,12 @@ const flagImg=nm=>{
 };
 function setCountry(nm){
   const v=$('pname').value.trim();
-  if(!v||v===prevName)$('pname').value=dnC(nm);
-  prevName=dnC(nm);cfg.country=nm;
-  const bt=$('cbtn');bt.innerHTML='';bt.appendChild(flagImg(nm));
-  const sp=document.createElement('span');sp.textContent=dnC(nm);bt.appendChild(sp);
+  if(nm){if(!v||v===prevName)$('pname').value=dnC(nm);prevName=dnC(nm);$('cdhint').textContent='';$('cdd').classList.remove('need')}
+  cfg.country=nm;
+  const bt=$('cbtn');bt.innerHTML='';
+  const sp=document.createElement('span');
+  if(nm){bt.appendChild(flagImg(nm));sp.textContent=dnC(nm)}else{sp.className='ph';sp.textContent=__('pick_country')}
+  bt.appendChild(sp);
 }
 /* ----- ana menü arka planı: pürüzsüz vektör dünya, şehir ışıkları ve uçuş rotaları ----- */
 let menuAnim=false,menuLoop=false,menuStrip=null,menuDpr=1,menuVh=0,menuLast=0,menuRoutes=[],menuDust=[];const menuPts=[];
@@ -2903,6 +2917,14 @@ function startMenuAnim(){
   requestAnimationFrame(menuFrame);
 }
 function stopMenuAnim(){menuAnim=false}
+function fitPlate(){
+  const el=$('m2').style.display==='none'?$('m1'):$('m2');
+  el.style.transform='';
+  const r=el.getBoundingClientRect(),vh=window.innerHeight||720,vw=window.innerWidth||1280;
+  if(!r.height||!r.width)return;
+  const k=Math.min(1,(vh-12)/r.height,(vw-12)/r.width);
+  if(k<1)el.style.transform='scale('+k.toFixed(3)+')';
+}
 function buildMenu(){
   const lst=$('clist');lst.innerHTML='';
   COUNTRIES.map(c=>c.name).sort((a,b)=>dnC(a).localeCompare(dnC(b),LANG==='tr'?'tr':'en')).forEach(nm=>{
@@ -2922,7 +2944,7 @@ function buildMenu(){
   const dc=$('diffcards');dc.innerHTML='';const dcs=[];
   [['easy',0],['normal',1],['hard',2]].forEach(([k,v])=>{
     const b=document.createElement('div'),t1=document.createElement('b'),t2=document.createElement('span');
-    b.className='dc'+(cfg.diff===v?' on':'');t1.textContent=__('d_'+k);t2.textContent=__('d_'+k+'_t');
+    b.title=__('d_'+k+'_t');b.className='dc'+(cfg.diff===v?' on':'');t1.textContent=__('d_'+k);t2.textContent=__('d_'+k+'_t');
     b.appendChild(t1);b.appendChild(t2);
     b.onclick=()=>{cfg.diff=v;dcs.forEach(d=>{d.b.className='dc'+(cfg.diff===d.v?' on':'')})};
     dc.appendChild(b);dcs.push({b,v});
@@ -2930,13 +2952,13 @@ function buildMenu(){
   const sc=$('sizechips');sc.innerHTML='';const scs=[];
   SIZE_KEYS.forEach(k=>{
     const b=document.createElement('div'),t1=document.createElement('b'),t2=document.createElement('span');
-    b.className='zc'+(cfg.size===k?' on':'');t1.textContent=__('z_'+k);t2.textContent=__('z_'+k+'_t');
+    b.title=__('z_'+k+'_t');b.className='zc'+(cfg.size===k?' on':'');t1.textContent=__('z_'+k);t2.textContent=__('z_'+k+'_t');
     b.appendChild(t1);b.appendChild(t2);
     b.onclick=()=>{cfg.size=k;scs.forEach(d=>{d.b.className='zc'+(cfg.size===d.k?' on':'')})};
     sc.appendChild(b);scs.push({b,k});
   });
   $('start').textContent='START';
-  syncBots();drawPreview();
+  syncBots();drawPreview();fitPlate();
 }
 function refreshToggles(){
   $('pause').textContent=paused?__('resume'):__('pause');
@@ -2955,6 +2977,7 @@ function applyLang(){
 }
 function setLang(l){LANG=l;try{localStorage.setItem('dfLang',l)}catch(e){}applyLang();buildMenu()}
 function initMenu(){
+  window.addEventListener('resize',()=>{if($('menu').style.display==='flex')fitPlate()});
   document.querySelectorAll('[data-lang]').forEach(b=>{b.onclick=()=>setLang(b.getAttribute('data-lang'))});
   $('cbtn').onclick=e=>{e.stopPropagation();$('clist').classList.toggle('open')};
   document.addEventListener('click',()=>$('clist').classList.remove('open'));
@@ -2964,10 +2987,11 @@ function initMenu(){
   $('bminus').onclick=()=>{cfg.bots=Math.max(1,cfg.bots-1);syncBots()};
   $('bplus').onclick=()=>{cfg.bots=cfg.bots+1;syncBots()};
   $('play').onclick=()=>{
+    if(!cfg.country){$('cdd').classList.add('need');$('cdhint').textContent=__('need_country');$('clist').classList.add('open');return}
     cfg.name=(($('pname').value||'').trim().slice(0,18))||dnC(cfg.country);
-    $('m1').style.display='none';$('m2').style.display='block';syncBots();drawPreview();
+    $('m1').style.display='none';$('m2').style.display='';syncBots();drawPreview();fitPlate();
   };
-  $('mback').onclick=()=>{$('m2').style.display='none';$('m1').style.display='block'};
+  $('mback').onclick=()=>{$('m2').style.display='none';$('m1').style.display='block';fitPlate()};
   $('start').onclick=()=>{
     stopMenuAnim();$('menu').style.display='none';document.body.classList.remove('inmenu','ended');$('end').classList.remove('show');
     newGame();
