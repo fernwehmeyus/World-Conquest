@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dünya Fethi</title>
+<title>Orvanta</title>
 <style>
 :root{--gold:#f2b84b;--green:#79d37a;--panel:rgba(9,18,28,.93);--line:#2a4560;--mut:#8aa0b4}
 *{box-sizing:border-box}
@@ -192,6 +192,7 @@ body.inmenu #paper,body.ended #paper{display:none!important}
 .flcode{width:26px;height:19px;display:inline-flex;align-items:center;justify-content:center;font:700 9px Georgia,serif;letter-spacing:.5px;color:#1a150e;background:#c8a24a;border-radius:2px;flex:none}
 .plate h1{margin:6px 0 8px;font-size:52px;letter-spacing:5px;color:#e9d49a;text-shadow:0 2px 0 #5a4620,0 0 24px rgba(233,212,154,.25);font-weight:700}
 .plate .orn{color:#8a6d2f;letter-spacing:10px;font-size:13px}
+.plate .tagline{font-size:12px;letter-spacing:8px;color:#b9a984;margin:-2px 0 12px}
 .plate .sub{margin:0 0 18px;color:#b9a984;font-style:italic;font-size:14px;line-height:1.5}
 .plate .cmdl{font-size:10px;letter-spacing:3px;color:#a89868;margin-bottom:6px;text-align:left}
 .plate #cbtn{background:#1a150e;border:1px solid #6a5428;color:#eadfc4;font-family:inherit;border-radius:2px}
@@ -289,6 +290,7 @@ body.touch .hints .ic-mouse{display:none}
  .plate::before{inset:5px}
  .plate h1{font-size:30px;letter-spacing:3px;margin:3px 0 4px}
  .plate .emb{width:36px;height:36px}
+ .plate .tagline{font-size:9px;letter-spacing:5px;margin:-1px 0 6px}
  .plate .sub{font-size:11.5px;margin-bottom:8px;line-height:1.35}
  .plate .nrow{margin-bottom:9px}.plate #pname{padding:7px;font-size:13px}.plate #cbtn{padding:5px 8px;font-size:12px}
  .plate #clist{max-height:170px}
@@ -372,7 +374,8 @@ body.touch .hints .ic-mouse{display:none}
   <div id="langbar"><span data-i18n="lang">DİL</span><button data-lang="tr" type="button">TR · Türkçe</button><button data-lang="en" type="button">EN · English</button></div>
   <div class="plate" id="m1">
     <svg class="emb" viewBox="0 0 64 64" width="60" height="60"><g fill="none" stroke="#c8a24a" stroke-width="1.5"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="23" stroke-width=".8" opacity=".6"/></g><path d="M32 3 L36 28 L61 32 L36 36 L32 61 L28 36 L3 32 L28 28 Z" fill="#c8a24a"/><path d="M32 15 L35 29 L49 32 L35 35 L32 49 L29 35 L15 32 L29 29 Z" fill="#7d1f19" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="3" fill="#fbe9bd"/></svg>
-    <h1 data-i18n="title">DÜNYA FETHİ</h1>
+    <h1 data-i18n="title">ORVANTA</h1>
+    <div class="tagline" data-i18n="tagline">DÜNYA FETHİ</div>
     <p class="sub" data-i18n-html="subtitle"></p>
     <div class="cmdl" data-i18n="commander">KOMUTAN</div>
     <div class="nrow"><div id="cdd"><button id="cbtn" type="button"></button><div id="clist"></div></div><input id="pname" maxlength="18" value="" spellcheck="false"></div>
@@ -433,7 +436,7 @@ const pick=a=>a[(Math.random()*a.length)|0];
 let LANG='tr';try{const sv=localStorage.getItem('dfLang');LANG=sv||((navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en')}catch(e){}
 const STR={
 tr:{
- title:'DÜNYA FETHİ',subtitle:"Toprağını genişlet, haritayı ele geçir. Dünyanın <b>%75</b>'ini kontrol eden ilk oyuncu kazanır.",
+ title:'ORVANTA',tagline:'DÜNYA FETHİ',subtitle:"Toprağını genişlet, haritayı ele geçir. Dünyanın <b>%75</b>'ini kontrol eden ilk oyuncu kazanır.",
  commander:'KOMUTAN',play:'BOTLARA KARŞI OYNA',lang:'DİL',
  hint1:'Sol tık: başlangıç seç, saldır, inşa et',hint2:'Sağ tık (ülke üstüne): saldır, dostluk, ittifak',hint3:'G: gazete · Tekerlek: yakınlaş · Sürükle: kaydır',
  setup:'OYUN KUR',s_map:'HARİTA',s_diff:'ZORLUK',s_bots:'BOTLAR',s_size:'HARİTA BOYUTU',s_res:'KAYNAKLAR',s_gold:'Sınırsız altın',s_troops:'Sınırsız asker',back:'GERİ',
@@ -484,7 +487,7 @@ tr:{
  tip_t:"İki parmak: yakınlaş · Tek parmak: kaydır · Alt çubuktan bina ya da silah seç, sonra haritaya dokun.<br>Boş toprağa ya da düşmana dokun: saldırı başlar. Başka bir adaya dokunursan kıyından gemi çıkar. Bir ülkeye basılı tutarsan saldır, dostluk ve ittifak menüsü açılır. Şehir halkasına fabrika kurarsan yol açılır. İki savunma binası yakınsa sınırda duvar örer, duvar saldırıyı yavaşlatır. SAM sistemi yaklaşan füzeleri havada vurur."
 },
 en:{
- title:'WORLD CONQUEST',subtitle:"Expand your land and take the map. The first player to control <b>75%</b> of the world wins.",
+ title:'ORVANTA',tagline:'WORLD CONQUEST',subtitle:"Expand your land and take the map. The first player to control <b>75%</b> of the world wins.",
  commander:'COMMANDER',play:'PLAY VS BOTS',lang:'LANGUAGE',
  hint1:'Left click: pick start, attack, build',hint2:'Right click (on a country): attack, friendship, alliance',hint3:'G: newspaper · Wheel: zoom · Drag: pan',
  setup:'GAME SETUP',s_map:'MAP',s_diff:'DIFFICULTY',s_bots:'BOTS',s_size:'MAP SIZE',s_res:'RESOURCES',s_gold:'Unlimited gold',s_troops:'Unlimited troops',back:'BACK',
@@ -2976,7 +2979,7 @@ function refreshToggles(){
   const pa=$('papauto');pa.textContent=autoPaper?'🔔':'🔕';pa.title=autoPaper?__('papAutoOn'):__('papAutoOff');
 }
 function applyLang(){
-  document.documentElement.lang=LANG;document.title=__('title');
+  document.documentElement.lang=LANG;document.title='Orvanta';
   if(IS_TOUCH)document.body.classList.add('touch');
   const tk=k=>IS_TOUCH&&STR.tr[k+'_t']!==undefined?k+'_t':k;
   document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=__(tk(e.getAttribute('data-i18n')))});
